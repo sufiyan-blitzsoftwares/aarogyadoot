@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test Vendor APIs</title>
+    <style>
+        body { font-family: Arial; margin: 20px; }
+        .test { margin: 20px 0; padding: 15px; border: 1px solid #ccc; border-radius: 5px; }
+        h3 { color: #333; }
+        pre { background: #f5f5f5; padding: 10px; overflow-x: auto; border-radius: 3px; }
+        .error { color: red; }
+        .success { color: green; }
+    </style>
+</head>
+<body>
+    <h1>🧪 Vendor API Test Suite</h1>
+    
+    <div class="test">
+        <h3>Test 1: Database Structure Check</h3>
+        <button onclick="testVerifyData()">Run Test</button>
+        <div id="result1"></div>
+    </div>
+
+    <div class="test">
+        <h3>Test 2: Get All Vendors (Simple API)</h3>
+        <button onclick="testGetAllVendors()">Run Test</button>
+        <div id="result2"></div>
+    </div>
+
+    <div class="test">
+        <h3>Test 3: Get Vendors (Original API)</h3>
+        <button onclick="testGetVendors()">Run Test</button>
+        <div id="result3"></div>
+    </div>
+
+    <div class="test">
+        <h3>Test 4: Get Vendors Simple</h3>
+        <button onclick="testGetVendorsSimple()">Run Test</button>
+        <div id="result4"></div>
+    </div>
+
+    <script>
+        async function testVerifyData() {
+            const div = document.getElementById('result1');
+            try {
+                const response = await fetch('http://aarogyadoot.com/api/verify-vendor-data.php');
+                const data = await response.json();
+                div.innerHTML = `<pre class="success">${JSON.stringify(data, null, 2)}</pre>`;
+            } catch(e) {
+                div.innerHTML = `<pre class="error">${e.message}</pre>`;
+            }
+        }
+
+        async function testGetAllVendors() {
+            const div = document.getElementById('result2');
+            try {
+                const response = await fetch('http://aarogyadoot.com/api/get-all-vendors.php');
+                const data = await response.json();
+                div.innerHTML = `<div>
+                    <p><strong>Success:</strong> ${data.success}</p>
+                    <p><strong>Total Count:</strong> ${data.total_count}</p>
+                    <p><strong>Vendors Count:</strong> ${data.vendors ? data.vendors.length : 0}</p>
+                    <details>
+                        <summary>Full Response</summary>
+                        <pre class="success">${JSON.stringify(data, null, 2)}</pre>
+                    </details>
+                </div>`;
+            } catch(e) {
+                div.innerHTML = `<pre class="error">${e.message}</pre>`;
+            }
+        }
+
+        async function testGetVendors() {
+            const div = document.getElementById('result3');
+            try {
+                const response = await fetch('http://aarogyadoot.com/api/get-vendors.php?page=1');
+                const data = await response.json();
+                div.innerHTML = `<div>
+                    <p><strong>Success:</strong> ${data.success}</p>
+                    <p><strong>Total Count:</strong> ${data.total_count}</p>
+                    <p><strong>Vendors Count:</strong> ${data.vendors ? data.vendors.length : 0}</p>
+                    <details>
+                        <summary>Full Response</summary>
+                        <pre class="success">${JSON.stringify(data, null, 2)}</pre>
+                    </details>
+                </div>`;
+            } catch(e) {
+                div.innerHTML = `<pre class="error">${e.message}</pre>`;
+            }
+        }
+
+        async function testGetVendorsSimple() {
+            const div = document.getElementById('result4');
+            try {
+                const response = await fetch('http://aarogyadoot.com/api/get-vendors-simple.php');
+                const data = await response.json();
+                div.innerHTML = `<div>
+                    <p><strong>Success:</strong> ${data.success}</p>
+                    <p><strong>Total Count:</strong> ${data.total_count}</p>
+                    <p><strong>Vendors Count:</strong> ${data.vendors ? data.vendors.length : 0}</p>
+                    <details>
+                        <summary>Full Response</summary>
+                        <pre class="success">${JSON.stringify(data, null, 2)}</pre>
+                    </details>
+                </div>`;
+            } catch(e) {
+                div.innerHTML = `<pre class="error">${e.message}</pre>`;
+            }
+        }
+    </script>
+</body>
+</html>

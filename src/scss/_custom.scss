@@ -1,0 +1,92 @@
+.bg-login {
+  background: linear-gradient(90deg, rgba(238, 174, 202, 1) 0%, rgba(148, 187, 233, 1) 100%);
+}
+
+.bg-register {
+  background: linear-gradient(90deg, rgb(238 174 202 / 45%) 0%, rgb(148 187 233 / 47%) 100%);
+}
+.card {
+  border-radius: 0;
+}
+
+.btn-info,
+.btn-danger,
+.btn-warning {
+  color: white;
+}
+.btn svg {
+  margin-right: 6px;
+}
+
+.pull-right {
+  float: right;
+}
+
+@media screen and (max-width: 600px) {
+  .responsiveTable {
+    border: 0;
+  }
+
+  .responsiveTable caption {
+    font-size: 1.3em;
+  }
+
+  .responsiveTable thead {
+    border: none;
+    clip: rect(0 0 0 0);
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    padding: 0;
+    position: absolute;
+    width: 1px;
+  }
+
+  .responsiveTable tr {
+    border-bottom: 3px solid #ddd;
+    display: block;
+    margin-bottom: 0.625em;
+  }
+
+  .responsiveTable td {
+    border-bottom: 1px solid #ddd;
+    display: block;
+    font-size: 0.8em;
+    text-align: right;
+  }
+
+  .responsiveTable td::before {
+    content: attr(data-label);
+    float: left;
+    font-weight: bold;
+    text-transform: uppercase;
+  }
+
+  .responsiveTable td:last-child {
+    border-bottom: 0;
+  }
+}
+.sidebar-brand-full {
+  margin-left: 0;
+}
+.customSidebar {
+  margin: 0 auto;
+}
+
+.sidebar-header .btn-close {
+  right: 20px;
+  position: absolute;
+}
+
+.disabled {
+  pointer-events: none;
+  opacity: 0.5;
+}
+
+.form-control .css-13cymwt-control {
+  border: none !important;
+}
+
+.form-control .css-hlgwow {
+  padding: 0px !important;
+}

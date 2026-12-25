@@ -1,0 +1,225 @@
+/* VendorDashboard Styles */
+
+@media (max-width: 1024px) {
+    .sidebar {
+        transform: translateX(-100%) !important;
+        transition: transform 0.3s;
+    }
+
+    .sidebar.active {
+        transform: translateX(0) !important;
+    }
+
+    .main-content {
+        margin-left: 0 !important;
+        width: 100% !important;
+    }
+
+    .mobile-menu-btn {
+        display: flex !important;
+    }
+
+    .profile-content {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+
+@media (max-width: 768px) {
+    .main-content {
+        padding: 20px 15px !important;
+    }
+
+    .vendor-info h1 {
+        font-size: 1.5rem !important;
+    }
+
+    .stats-grid {
+        grid-template-columns: 1fr !important;
+    }
+
+    .appointments-table {
+        font-size: 0.85rem;
+    }
+
+    .appointments-table th,
+    .appointments-table td {
+        padding: 10px 5px !important;
+    }
+
+    .modal-body {
+        padding: 20px !important;
+    }
+
+    .patient-header {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .detail-grid {
+        grid-template-columns: 1fr !important;
+    }
+
+    .modal-actions {
+        flex-direction: column !important;
+    }
+
+    .modal-btn {
+        width: 100% !important;
+    }
+
+    .section-header {
+        flex-direction: column;
+        align-items: flex-start !important;
+    }
+
+    .filter-tabs {
+        width: 100%;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr !important;
+    }
+}
+
+@media (max-width: 640px) {
+    .modal-content {
+        max-height: 95vh;
+    }
+
+    .sidebar {
+        width: 180px;
+    }
+
+    .main-content {
+        margin-left: 0 !important;
+    }
+
+    .header {
+        flex-direction: column;
+        gap: 10px !important;
+    }
+
+    .search-bar {
+        max-width: 100% !important;
+        min-width: auto !important;
+    }
+
+    .profile-header {
+        padding: 20px !important;
+    }
+
+    .vendor-logo {
+        width: 80px;
+        height: 80px;
+    }
+
+    .stats-grid {
+        gap: 15px !important;
+    }
+
+    .stat-card {
+        padding: 15px !important;
+    }
+
+    .appointments-table {
+        min-width: 100%;
+        font-size: 0.75rem;
+    }
+}
+
+/* Smooth transitions */
+.nav-item {
+    transition: all 0.3s ease;
+}
+
+.nav-item:hover {
+    background: #f1f5f9;
+    transform: translateX(5px);
+}
+
+.nav-item.active {
+    background: #2c7a7b;
+    color: white;
+}
+
+.stat-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.action-btn:hover {
+    background: #5fb8a6;
+    transform: translateY(-2px);
+}
+
+.icon-btn:hover {
+    border-color: #7dd3c0;
+    background: #f0fdfa;
+    transform: scale(1.05);
+}
+
+.modal-close:hover {
+    background: rgba(255, 255, 255, 0.3);
+    transform: rotate(90deg);
+}
+
+.btn-approve:hover {
+    background: #bbf7d0;
+    transform: translateY(-2px);
+}
+
+.btn-edit:hover {
+    background: #bfdbfe;
+    transform: translateY(-2px);
+}
+
+.btn-reschedule:hover {
+    background: #fde68a;
+    transform: translateY(-2px);
+}
+
+.btn-cancel:hover {
+    background: #fecaca;
+    transform: translateY(-2px);
+}
+
+/* Table row hover effect */
+table tr:hover {
+    background: #f8fafc;
+}
+
+/* Animation for modal */
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.modal-content {
+    animation: slideUp 0.3s ease-out;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f5f9;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #7dd3c0;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #5fb8a6;
+}

@@ -1,0 +1,24 @@
+-- Appointment table updates for patient-level booking info
+ALTER TABLE vendor_service_appointment_master
+  ADD COLUMN patient_name VARCHAR(150) NULL AFTER user_id,
+  ADD COLUMN relation VARCHAR(50) NULL AFTER patient_name,
+  ADD COLUMN aarogyadootUserId VARCHAR(50) NULL AFTER relation;
+
+-- Backfill old appointments from user_master
+UPDATE vendor_service_appointment_master a
+INNER JOIN user_master u ON u.user_id = a.user_id
+SET a.aarogyadootUserId = COALESCE(NULLIF(TRIM(a.aarogyadootUserId), ''), u.aarogyadootUserId),
+    a.patient_name = COALESCE(NULLIF(TRIM(a.patient_name), ''), TRIM(CONCAT(COALESCE(u.firstName, ''), ' ', COALESCE(u.lastName, '')))),
+    a.relation = COALESCE(NULLIF(TRIM(a.relation), ''), 'Self');
+
+-- User master updates for patient facilities info
+ALTER TABLE user_master
+  ADD COLUMN billAmount DECIMAL(10,2) NULL AFTER paymentStatus,
+  ADD COLUMN relation VARCHAR(50) NULL AFTER billAmount,
+  ADD COLUMN hospitalName VARCHAR(150) NULL AFTER relation,
+  ADD COLUMN hospitalPhone VARCHAR(30) NULL AFTER hospitalName,
+  ADD COLUMN hospitalImage VARCHAR(512) NULL AFTER hospitalPhone,
+  ADD COLUMN hospitalBillPhoto VARCHAR(512) NULL AFTER hospitalImage,
+  ADD COLUMN upiScannerPhoto VARCHAR(512) NULL AFTER hospitalBillPhoto,
+  ADD COLUMN adminPaymentAmount DECIMAL(10,2) NULL AFTER upiScannerPhoto,
+  ADD COLUMN adminPaymentScreenshot VARCHAR(512) NULL AFTER adminPaymentAmount;
